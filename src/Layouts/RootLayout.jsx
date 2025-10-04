@@ -1,19 +1,24 @@
-import React from 'react';
-import { Outlet } from 'react-router';
-import Navbar from '../Components/Navbar';
-import Footer from '../Components/Footer';
+import React from "react";
+import { Outlet, useNavigation } from "react-router";
+import Navbar from "../Components/Navbar";
+import Footer from "../Components/Footer";
+import LoadingSpinner from "../Components/LoadingSpinner";
 
 const RootLayout = () => {
-    return (
-        <div>
+  const navigation = useNavigation();
+  console.log(navigation.state);
+
+  return (
+    <div>
       <Navbar></Navbar>
-      <main className="min-h-[calc(100vh-285px)]">
-        
+      {
+        navigation?.state === 'loading' ? <LoadingSpinner></LoadingSpinner> : <main className="min-h-[calc(100vh-285px)]">
         <Outlet></Outlet>
-        </main>
+      </main>
+      }
       <Footer></Footer>
     </div>
-    );
+  );
 };
 
 export default RootLayout;

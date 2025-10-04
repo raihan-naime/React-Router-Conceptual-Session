@@ -3,3 +3,10 @@
 @plugin "daisyui" {
   themes: light --default, dark , cupcake , fantasy, business, coffee, sunset;
 }
+
+body, body div, div h2, button {
+  font-size: 32px;
+}
+/* body div{
+  font-size: 20px;
+} */
