@@ -1,9 +1,10 @@
 import React from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 const PlantCard = ({ plant }) => {
     const {id, name, image, category, price } = plant
     // console.log(plant);
+    const navigate = useNavigate()
     
   return (
     <div className="card  p-5 bg-gray-50 hover:bg-gray-200 shadow-sm">
@@ -20,7 +21,8 @@ const PlantCard = ({ plant }) => {
         </p>
         <span> Price {price} Taka</span>
         <div className="card-actions justify-end">
-          <Link to={`/plant-details/${id}`} className="btn btn-primary">View Details</Link>
+          <Link state={plant} to={`/plant-details/${id}`} className="btn btn-primary">View Details</Link>
+          <button onClick={()=> navigate(`/plant-details/${id}`, {state: plant})} className="btn btn-primary">View Details Button</button>
         </div>
       </div>
     </div>

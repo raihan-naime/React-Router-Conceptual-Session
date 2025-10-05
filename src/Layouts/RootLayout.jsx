@@ -1,15 +1,19 @@
-import React from "react";
+import React, {  useState } from "react";
 import { Outlet, useNavigation } from "react-router";
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
 import LoadingSpinner from "../Components/LoadingSpinner";
+import { CartContext } from "../Providers/CartContext";
+
+
 
 const RootLayout = () => {
+  const [cart, setCart] = useState([]);
   const navigation = useNavigation();
-  console.log(navigation.state);
+  // console.log(navigation.state);
 
   return (
-    <div>
+    <CartContext.Provider value={{cart, setCart}}>
       <Navbar></Navbar>
       {
         navigation?.state === 'loading' ? <LoadingSpinner></LoadingSpinner> : <main className="min-h-[calc(100vh-285px)]">
@@ -17,7 +21,7 @@ const RootLayout = () => {
       </main>
       }
       <Footer></Footer>
-    </div>
+    </CartContext.Provider>
   );
 };
 

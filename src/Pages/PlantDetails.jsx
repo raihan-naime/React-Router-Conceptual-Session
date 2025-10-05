@@ -1,8 +1,11 @@
 import axios from "axios";
-import React, { useEffect, useState } from "react";
-import { Link, useLoaderData, useParams } from "react-router";
+import React, { useContext, useEffect, useState } from "react";
+import { Link, useLoaderData, useLocation, useParams } from "react-router";
+import { CartContext } from "../Providers/CartContext";
+
 
 const PlantDetails = () => {
+  
   // const { id } = useParams();
   // // console.log(id);
 
@@ -16,12 +19,18 @@ const PlantDetails = () => {
   //     .then((data) => setPlant(data?.data.plants));
   // }, [id]);
 
-  const {data} = useLoaderData()
+  const location = useLocation();
+  console.log(location);
   
-  const { name, description, category, price, image } = data.plants;
+  // const { data } = useLoaderData();
+
+  const { name, description, category, price, image } = location?.state || {};
+    const {cart, setCart} = useContext(CartContext)
+    // console.log(contextValue);
 
   return (
     <div className="card max-w-5xl mx-auto p-5 bg-gray-50 hover:bg-gray-200 shadow-sm">
+      
       <figure className="overflow-hidden">
         <img className="h-full w-full  object-cover" src={image} alt={name} />
       </figure>
@@ -31,9 +40,8 @@ const PlantDetails = () => {
         <p>Category: {category}</p>
         <span> Price {price} Taka</span>
         <div className="card-actions justify-end">
-          <button className="btn btn-primary">Add to cart</button>
+          <button onClick={()=> setCart(pre =>[...pre, location?.state])} className="btn btn-primary">Add to cart</button>
         </div>
-        
       </div>
     </div>
   );
